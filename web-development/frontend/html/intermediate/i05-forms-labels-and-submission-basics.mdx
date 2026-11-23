@@ -1,0 +1,103 @@
+---
+title: "Forms, labels, and submission basics"
+description: "Connect labels to form controls."
+---
+
+## What you will learn
+
+- Connect labels to form controls.
+- Distinguish id from name.
+- Explain action, method, and the limits of static pages.
+
+## Before you begin
+
+Complete the Beginner stage project and earlier lessons in this module. Work in a copy of your growing portfolio.
+
+<Tip>Examples labelled as body snippets go inside your existing document's body, not inside the MDX source of a live website. Complete HTML documents can be saved directly as .html files. Read the explanation for any head-only or intentionally broken examples.</Tip>
+
+## A form collects values for a destination
+
+`form` groups controls. `action` identifies the submission destination; `method` controls how the request carries data. GET puts form data in the URL query and suits retrieval such as a search. POST sends data in a request body, commonly for changes. Neither method implements processing by itself.
+
+An input's `id` connects it to a label whose `for` matches. Its `name` is the key included during submission. An unnamed control can be visible but absent from submitted data.
+
+## Safe local demonstration
+
+The example navigates to a static results page. It demonstrates the query string but does not search or store anything. Run it through a local server to inspect normal HTTP behaviour; direct file navigation can vary between browsers.
+
+## Worked example
+
+```html
+<p>Practice search: no real search is performed.</p>
+<form action="results.html" method="get">
+  <label for="query">Search term</label>
+  <input id="query" name="q" type="search" required>
+  <button type="submit">View practice destination</button>
+</form>
+```
+
+Create results.html with a heading saying “Practice destination”. Submit a fictional term such as HTML. With HTTP serving, the destination URL includes ?q=HTML. The page cannot process that query without additional logic.
+
+<Note>Use fictional data in practice URLs. Query strings can appear in browser history.</Note>
+
+## Try it and observe
+
+### Trace a submitted value
+
+Serve the files locally, enter HTML in the search field, and submit. The destination should end in `results.html?topic=HTML` for the challenge. In a disposable copy, remove the input’s `name` and submit again. The control remains visible, but its value is missing from the query. Restore the name. Click the label to check the separate id/for relationship.
+
+## Practice challenge
+
+Build the search form and destination. Use the field name topic instead of q. Submit a fictional term and explain where its name and value appear.
+
+Attempt the task first. Save your source and inspect the result in your browser. Record what you expected and what you observed.
+
+<Accordion title="Need a hint?">
+id connects the label; name labels the submitted value. They can match but have different jobs.
+</Accordion>
+
+## Completion checklist
+
+- [ ] The label for matches the input id.
+- [ ] The field has a submission name.
+- [ ] The destination file exists.
+- [ ] I can distinguish navigation from actual searching or storage.
+
+<Accordion title="View a suggested solution">
+
+```html
+<p>This form demonstrates navigation only.</p>
+<form action="results.html" method="get">
+  <label for="topic">Practice topic</label>
+  <input id="topic" name="topic" type="search" required>
+  <button type="submit">Continue</button>
+</form>
+```
+
+Save this second snippet in the body of **results.html**, not below the form in the same file:
+
+```html
+<h1>Practice destination</h1>
+<p>No search has been performed.</p>
+```
+
+This implementation follows the requirements above. Compare it with your own attempt against each checklist item. Your wording and other valid choices may differ. Explain one decision you made and revise any unmet criterion.
+
+</Accordion>
+
+## Check your understanding
+
+Will adding `action="results.html"` make that page perform a search? Is `id` a substitute for `name`?
+
+Write your answer before opening the explanation.
+
+<Accordion title="Check your answer">
+
+No. A static destination can display a message but needs processing logic to search. The id identifies the control for its label and other references; name identifies its submitted value. Neither automatically creates a backend.
+
+</Accordion>
+
+<div className="lesson-navigation" role="navigation" aria-label="Lesson navigation">
+  <a className="lesson-nav-button lesson-nav-previous" href="/web-development/frontend/html/intermediate/checkpoint-data-and-text">Previous</a>
+  <a className="lesson-nav-button lesson-nav-next" href="/web-development/frontend/html/intermediate/i06-input-types-and-browser-validation">Next</a>
+</div>

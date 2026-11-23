@@ -1,0 +1,82 @@
+---
+title: "Checkpoint: Semantic and accessible pages"
+description: "Describe content regions and provide accessible navigation."
+---
+
+## Skill to demonstrate
+
+Describe content regions and provide accessible navigation.
+
+Complete this module's lessons before attempting the task. Work from your own understanding first; you may revisit explanations when needed. Keep your checkpoint work alongside your portfolio files.
+
+## Practice materials
+
+Use your existing portfolio files and, when needed, the [supplied local assets](/assets/html/html-practice-assets.zip). Complete the related topic exercises before this checkpoint.
+
+## Your task
+
+Refactor both portfolio pages with header, navigation, main content, and footer. Add a skip link. Use article, section, or aside only where their meaning fits, and explain the choice.
+
+## Completion criteria
+
+- [ ] Regions reflect the purpose of the content.
+- [ ] Headings remain logical and each page has one visible main region.
+- [ ] The skip link reaches main content.
+- [ ] Native links and controls are usable with the keyboard.
+
+## Evidence to keep
+
+- Your HTML files and required local assets.
+- A short explanation of your decisions.
+- A record of checks, defects, and repairs.
+
+<Accordion title="Need a hint?">
+Start with the main region and its unique target ID. Put the skip link before the repeated navigation. Use the same page links on home and about, but write a distinct main heading for each page.
+</Accordion>
+
+<Accordion title="How to review your attempt">
+Use each completion criterion to demonstrate the result in your source and browser. Explain why your elements and attributes fit the task. Different valid implementations can meet the same requirements. If a criterion is not met, revise and test again before continuing.
+</Accordion>
+
+## Test your work
+
+| Check | Action | Expected evidence |
+| --- | --- | --- |
+| Both pages | Tab to the skip link and activate it; follow both navigation links. | Skip navigation reaches the main region, and both page links resolve. |
+| Source meaning | Identify the main region and explain the study-routine section. | One visible main per page; the section groups a named theme. |
+
+Record your own observed results beside these expectations. If a check fails, revisit [the relevant lesson](/web-development/frontend/html/intermediate/i03-accessible-content-and-keyboard-navigation), repair your source, and repeat it.
+
+<Accordion title="View a suggested checkpoint solution">
+
+```html
+<a href="#main-content">Skip to main content</a>
+<header>
+  <p>My learning portfolio</p>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <h1>About my learning</h1>
+  <section>
+    <h2>My study routine</h2>
+    <p>I build one example, test it, and record what changed.</p>
+  </section>
+</main>
+<footer><p>A student HTML practice site.</p></footer>
+```
+
+This is the body of about.html. Apply the same shared regions to index.html, with its own heading and content. The study routine is a thematic section; an article or aside is not required just to use every element.
+
+[Download the complete intermediate stage example](/assets/html/portfolio-intermediate-solution.zip) to compare connected pages after making your own attempt. It demonstrates one approach; your words and structure may differ where they meet the criteria.
+
+</Accordion>
+
+<Note>This checkpoint records self-assessment unless a reviewer checks your evidence. It does not automatically verify your code or unlock the next module. Attempt the task before revealing the suggested approach. A sample is a learning aid, not proof that your work meets the criteria.</Note>
+
+<div className="lesson-navigation" role="navigation" aria-label="Lesson navigation">
+  <a className="lesson-nav-button lesson-nav-previous" href="/web-development/frontend/html/intermediate/i03-accessible-content-and-keyboard-navigation">Previous</a>
+  <a className="lesson-nav-button lesson-nav-next" href="/web-development/frontend/html/intermediate/i04-data-tables">Next</a>
+</div>
